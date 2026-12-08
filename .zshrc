@@ -187,6 +187,10 @@ then
     source ~/.env.sh
   fi
 
+  # ~/.env.sh exports ANTHROPIC_API_KEY, which forces API-key auth (breaks
+  # Remote Control, bills the API account). Interactive claude uses the subscription.
+  claude() { env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN claude "$@"; }
+
   # --- Mac-only PATH additions ---
   if [[ -n "$IS_MAC" ]]; then
     export PATH="/usr/local/heroku/bin:/usr/local/bin:/usr/local/sbin:$HOME/.rd/bin:$PATH"
